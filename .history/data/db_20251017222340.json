@@ -1,0 +1,40 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "My First Post 1",
+      "datetime": "June 01, 2022 - 10:30:00 AM",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus."
+    },
+    {
+      "id": 2,
+      "title": "My Second Post 2",
+      "datetime": "June 02, 2022 - 11:30:00 AM",
+      "body": "In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex."
+    },
+    {
+      "id": 3,
+      "title": "My Third Post 3",
+      "datetime": "June 03, 2022 - 12:30:00 PM",
+      "body": "Nullam auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus."
+    },
+    {
+      "id": 4,
+      "title": "My Fourth Post 4",
+      "datetime": "June 04, 2022 - 1:30:00 PM",
+      "body": "In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex."
+    },
+    {
+      "id": 5,
+      "title": "Chat Application",
+      "datetime": "October 17, 2025 - 10:14:56 PM",
+      "body": "Chat application which is build by Riyas."
+    },
+    {
+      "id": 6,
+      "title": "new post",
+      "datetime": "October 17, 2025 - 10:18:53 PM",
+      "body": "new Post error"
+    }
+  ]
+}

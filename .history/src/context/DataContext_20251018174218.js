@@ -1,0 +1,99 @@
+import { createContext, useState, useEffect } from 'react';
+
+const DataContext = createContext({});
+
+export const DataProvider = ({children}) => {
+    const [posts, setPosts] = useState([]);
+    const [search, setSearch] = useState('');
+    const [searchResults, setSearchResults] = useState([]);
+    const [postTitle, setPostTitle] = useState('');
+    const [postBody, setPostBody] = useState('');
+    const [editTitle, setEditTitle] = useState('');
+    const [editBody, setEditBody] = useState('');
+    const navigate = useNavigate();
+    const {width} = useWindowSize();
+    const {data, fetchError, isLoading} = useAxiosFetch('http://localhost:3500/posts');
+
+    useEffect(() => {
+        setPosts(data);
+    }, [data])
+
+    useEffect(() => {
+        const filteredResults = posts.filter((post) => 
+        post.body.toLowerCase().includes(search.toLowerCase()) || 
+        post.title.toLowerCase().includes(search.toLowerCase()) ||
+        post.createdAt.toLowerCase().includes(search.toLowerCase()) ||
+        post.updatedAt.toLowerCase().includes(search.toLowerCase())
+        );
+        setSearchResults(filteredResults.reverse());
+    }, [posts, search]);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const ids=posts.map((post) => Number(post.id));
+        const id = posts.length > 0 ? Math.max(...ids) + 1 : 1;
+        const datetime = format(new Date(), 'MMMM dd, yyyy - h:mm:ss a');
+        const newPost = {
+        id: String(id), 
+        title: postTitle[0].toUpperCase() + postTitle.slice(1),
+        createdAt: datetime,
+        updatedAt: undefined,
+        body: postBody[0].toUpperCase() + postBody.slice(1)
+        }
+        try{
+        const response = await api.post('/posts', newPost);
+        const postWithNumericId = {
+            ...response.data,
+            id: Number(response.data.id)
+        }
+        const allPosts = [...posts, postWithNumericId];
+        setPosts(allPosts);
+        setPostTitle('');
+        setPostBody('');
+        navigate('/');
+        }catch(err){
+        console.log(`Error: ${err.message}`);
+        }
+    }
+
+    const handleEdit = async(post) => {
+        const id = post.id;
+        const datetime = format(new Date(), 'MMMM dd, yyyy - h:mm:ss a');
+        const updatedPost = {
+        id: String(id),
+        title: editTitle[0].toUpperCase() + editTitle.slice(1),
+        createdAt: post.createdAt,
+        updatedAt: datetime,
+        body: editBody[0].toUpperCase() + editBody.slice(1)
+        };
+        try{
+        const response = await api.put(`/posts/${Number(id)}`, updatedPost);
+        setPosts(posts.map((post) => post.id === Number(id) ? {...response.data} : post));
+        setEditTitle('');
+        setEditBody('');
+        navigate(`/post/${id}`);
+        }catch(err){
+        console.log(`Error: ${err.message}`);
+        }
+    }
+
+    const handleDelete = async (id) => {
+        try{
+        await api.delete(`posts/${Number(id)}`)
+        const updatedPosts = posts.filter((post) => Number(post.id) !== Number(id));
+        setPosts(updatedPosts);
+        navigate('/');
+        }catch(err){
+        console.log(`Error: ${err.message}`);
+        }
+    }
+    return (
+        <DataContext.provider value={{
+            width, search, setSearch,
+        }}>
+            {children}
+        </DataContext.provider>
+    )
+}
+
+export default DataContext;

@@ -1,0 +1,32 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "My First Post 1",
+      "createdAt": "June 01, 2022 - 10:30:00 AM",
+      "updatedAt": "July 10, 2022 - 11:50:00 PM",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus."
+    },
+    {
+      "id": "2",
+      "title": "My Second Post 2",
+      "createdAt": "June 02, 2022 - 11:30:00 AM",
+      "updatedAt": "July 15, 2022 - 12:45:00 PM",
+      "body": "In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex."
+    },
+    {
+      "id": "3",
+      "title": "My Third Post 3",
+      "createdAt": "June 03, 2022 - 12:30:00 PM",
+      "updatedAt": "November 10, 2022 - 01:50:00 PM",
+      "body": "Nullam auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus."
+    },
+    {
+      "id": "4",
+      "title": "My Fourth Post 4 last",
+      "createdAt": "June 04, 2022 - 01:30:00 PM",
+      "updatedAt": "December 15, 2022 - 02:45:00 PM",
+      "body": "last In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex."
+    }
+  ]
+}

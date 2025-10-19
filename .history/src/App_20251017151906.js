@@ -1,0 +1,63 @@
+import React, { useState } from'react';
+import './App.css';
+import Header from './components/Header';
+import Nav from './components/Nav';
+import Home from './components/Home';
+import NewPost from './components/NewPost';
+import PostPage from './components/PostPage';
+import Post from './components/Post';
+import About from './components/About';
+import Missing from './components/Missing';
+import Footer from './components/Footer';
+import { Route, Routes, Link } from 'react-router-dom';
+import PostLayout from './components/PostLayout';
+
+const App = () => {
+  const [posts, setPosts] = useState([
+    {
+      id: 1,
+      title: 'My First Post 1',
+      datetime: 'June 01, 2022 10:30:00 AM',
+      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus.',
+    },
+    {
+      id: 2,
+      title: 'My Second Post 2',
+      datetime: 'June 02, 2022 11:30:00 AM',
+      body: 'In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex.',
+    },
+    {
+      id: 3,
+      title: 'My Third Post 3',
+      datetime: 'June 03, 2022 12:30:00 PM',
+      body: 'Nullam auctor, tortor sed condimentum sagittis, velit velit mollis nunc, ut bibendum velit nunc at lectus. Aliquam erat volutpat. Nullam nec turpis condimentum, ullamcorper velit et, aliquet lectus.',
+    },
+    {
+      id: 4,
+      title: 'My Fourth Post 4',
+      datetime: 'June 04, 2022 1:30:00 PM',
+      body: 'In hac habitasse platea dictumst. Quisque vel facilisis arcu. Sed vel turpis auctor, faucibus nunc et, semper turpis. Donec euismod, nulla vel fermentum tempus, mauris arcu consectetur neque, id faucibus mauris arcu in ex.',
+    }
+  ]);
+  const [search, setSearch] = useState('');
+
+  return (
+    <div className="App">
+      <Header 
+        title={'Social Media'}
+      />
+      <Nav 
+        search={search} 
+        setSearch={setSearch}
+      />
+      <Home />
+      <NewPost />
+      <PostPage />
+      <About />
+      <Missing />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
